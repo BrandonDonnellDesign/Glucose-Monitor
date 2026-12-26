@@ -18,6 +18,8 @@ A lightweight Next.js dashboard that displays a live glucose reading and its tre
 
 ```bash
 npm install
+cp .env.example .env.local
+# Edit .env.local and set NEXT_PUBLIC_GLUCOSE_API_URL
 npm run dev
 ```
 
