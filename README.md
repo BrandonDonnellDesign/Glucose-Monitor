@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Glucose Monitor
 
-## Getting Started
+A lightweight Next.js dashboard that displays a live glucose reading and its trend from a local glucose-data service.
 
-First, run the development server:
+## What it does
+
+- Displays the current glucose value.
+- Shows the trend description and trend arrow.
+- Displays the timestamp supplied by the data service.
+- Refreshes the reading every five seconds using SWR.
+
+## Requirements
+
+- Node.js and npm
+- A reachable glucose-data service that exposes the expected JSON response
+
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local
+# Edit .env.local and set NEXT_PUBLIC_GLUCOSE_API_URL
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Data source configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Configure the browser-accessible service URL in `.env.local`:
 
-## Learn More
+```dotenv
+NEXT_PUBLIC_GLUCOSE_API_URL=http://localhost:5001/glucose
+```
 
-To learn more about Next.js, take a look at the following resources:
+Use the actual host and port of your glucose-data service. This variable is embedded into the frontend at build time, so set it in the environment used for the build and rebuild after changing it. The service must allow browser requests from the dashboard origin (CORS).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The response is expected to include these fields:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Field | Purpose |
+| --- | --- |
+| `value` | Glucose reading displayed on the dashboard |
+| `trend_arrow` | Trend symbol |
+| `trend_description` | Human-readable trend |
+| `time` | Reading timestamp |
 
-## Deploy on Vercel
+The service must be reachable from the browser. Do not expose private service credentials or sensitive health data in a public repository.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Available scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create a production build |
+| `npm start` | Start the production server |
+| `npm run lint` | Run the configured lint command |
+
+## Project structure
+
+- `app/page.js` — dashboard interface and data polling
+- `app/` — Next.js application routes and layout
+
+## Notes
+
+This repository contains the dashboard client. The glucose-data service is a separate dependency and is not included here.

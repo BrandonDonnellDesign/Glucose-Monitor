@@ -1,11 +1,18 @@
 'use client'
 import useSWR from 'swr';
 
-const fetcher = (url) => fetch(url).then((res) => res.json());
+const fetcher = async (url) => {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Glucose service returned HTTP ${response.status}`);
+  return response.json();
+};
+
+const glucoseApiUrl = process.env.NEXT_PUBLIC_GLUCOSE_API_URL;
 
 export default function Home() {
-  const { data, error } = useSWR('http://10.0.0.61:5001/glucose', fetcher, { refreshInterval: 5000 });
+  const { data, error } = useSWR(glucoseApiUrl || null, fetcher, { refreshInterval: 5000 });
 
+  if (!glucoseApiUrl) return <p className="text-gray-400 text-center">Set NEXT_PUBLIC_GLUCOSE_API_URL to connect your glucose service.</p>;
   if (error) return <p className="text-red-500 text-center">Failed to load data</p>;
   if (!data) return <p className="text-gray-400 text-center">Loading...</p>;
 
