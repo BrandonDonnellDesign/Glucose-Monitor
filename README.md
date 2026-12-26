@@ -25,13 +25,13 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Data source configuration
 
-The current dashboard requests:
+Configure the browser-accessible service URL in `.env.local`:
 
-```text
-http://10.0.0.61:5001/glucose
+```dotenv
+NEXT_PUBLIC_GLUCOSE_API_URL=http://localhost:5001/glucose
 ```
 
-This address is currently hard-coded in `app/page.js`. Update that URL to match the host and port of your glucose-data service before running the dashboard on another network or deploying it.
+Use the actual host and port of your glucose-data service. This variable is embedded into the frontend at build time, so set it in the environment used for the build and rebuild after changing it. The service must allow browser requests from the dashboard origin (CORS).
 
 The response is expected to include these fields:
 
